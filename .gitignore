@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+data/*
+!data/edits.jsonl
+.streamlit/
+.claude/

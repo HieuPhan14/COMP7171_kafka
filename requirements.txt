@@ -1,0 +1,6 @@
+confluent-kafka>=2.6.0
+requests>=2.31
+streamlit>=1.37
+pandas>=2.2
+altair>=5
+matplotlib>=3.8
