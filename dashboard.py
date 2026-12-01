@@ -1,4 +1,4 @@
-﻿"""Live dashboard: streamlit run dashboard.py"""
+"""Live dashboard: streamlit run dashboard.py"""
 import json
 import sqlite3
 import time
@@ -35,8 +35,8 @@ with st.sidebar:
     refresh = st.slider("Refresh every (s)", 1, 10, 3)
 
 st.title("Live Wikipedia edits, streamed through Kafka")
-st.caption(f"Wikimedia EventStreams â†’ producer â†’ Kafka topic `{TOPIC}` (3 partitions) â†’ "
-           f"consumer group `{group}` â†’ SQLite â†’ this page")
+st.caption(f"Wikimedia EventStreams -> producer -> Kafka topic `{TOPIC}` (3 partitions) -> "
+           f"consumer group `{group}` -> SQLite -> this page")
 
 
 @st.fragment(run_every=refresh)
@@ -68,7 +68,7 @@ def live():
     k[1].metric("Edits consumed, last 60 s", f"{int(last_min['n']):,}")
     k[2].metric("Bot share, last 60 s", f"{(last_min['b'] or 0) * 100:.0f}%")
     k[3].metric("Active consumers", len(active))
-    k[4].metric("Consumer lag (messages)", "â€“" if total_lag is None else f"{total_lag:,}")
+    k[4].metric("Consumer lag (messages)", "-" if total_lag is None else f"{total_lag:,}")
 
     # ---- edits per minute ----
     c1, c2 = st.columns([2, 1])
